@@ -1,0 +1,79 @@
+{
+  "_version": 2,
+  "_help": "Edit this file to change the panel. Save it and the panel reloads by itself. README.md lists every option.",
+
+  "header": {
+    "title": "Home",
+    "weather": "weather.home",
+    "network": {
+      "internet": "binary_sensor.internet",
+      "internet_speed": "sensor.router_download_speed",
+      "pihole": "binary_sensor.pi_hole_status",
+      "plex": "sensor.plex_server",
+      "dashboard": "/network-dashboard/0"
+    },
+    "electricity": {
+      "power": "sensor.home_power",
+      "today": { "on": "sensor.energy_today_on_peak", "mid": "sensor.energy_today_mid_peak", "off": "sensor.energy_today_off_peak" },
+      "prices": { "on": "input_number.price_on_peak", "mid": "input_number.price_mid_peak", "off": "input_number.price_off_peak" }
+    }
+  },
+
+  "refresh_seconds": 4,
+
+  "cameras": [
+    { "name": "Front door", "entity": "camera.front_door" },
+    { "name": "Driveway",   "entity": "camera.driveway" },
+    { "name": "Backyard",   "entity": "camera.backyard" }
+  ],
+
+  "buttons": [
+    {
+      "name": "Curtains", "icon": "curtain", "entity": "cover.living_room_curtains", "wide": true,
+      "on_states": ["closed", "closing"],
+      "split": [
+        { "label": "Open",  "service": "cover.open_cover",  "active_when": ["closed", "closing"] },
+        { "label": "Close", "service": "cover.close_cover", "active_when": ["open", "opening"] }
+      ]
+    },
+    { "type": "thermostat", "name": "Thermostat", "entity": "", "step": 0.5,
+      "_note": "Put your thermostat's climate entity here, e.g. climate.thermostat" },
+    { "name": "Office",      "icon": "bulb",  "entity": "light.office" },
+    { "name": "Living room", "icon": "bulb",  "entity": "light.living_room" },
+    { "name": "Kitchen",     "icon": "bulb",  "entity": "light.kitchen" },
+    { "name": "Couch",       "icon": "couch", "entity": "light.couch_lamp" },
+    { "name": "Hallway",     "icon": "door",  "entity": "switch.hallway_light" },
+    { "name": "Away mode",   "icon": "away",  "entity": "automation.away_mode" },
+    { "name": "Guest mode",  "icon": "guest", "entity": "input_boolean.guest_mode" },
+    { "name": "Movie", "icon": "movie", "entity": "script.movie_time", "service": "script.turn_on",
+      "on_when": [["light.couch_lamp", "on"], ["light.living_room", "!on"], ["light.kitchen", "!on"]] }
+  ],
+
+  "calendar": {
+    "calendars": [
+      { "entity": "calendar.family",   "name": "Family",   "color": "#7fb2ff" },
+      { "entity": "calendar.personal", "name": "Personal", "color": "#e9b44c" },
+      { "entity": "calendar.holidays", "name": "Holidays", "color": "#62c7a0", "read_only": true }
+    ]
+  },
+
+  "alerts": [
+    { "id": "ring", "name": "Doorbell rings", "sub": "Front door", "style": "big", "bypass_quiet": true,
+      "when": { "entity": "binary_sensor.doorbell_visitor", "to": "on" },
+      "camera": "camera.front_door", "title": "Someone's at the front door", "duration": 45, "cooldown": 30,
+      "actions": [
+        { "label": "Open camera", "open_camera": true },
+        { "label": "Porch light", "service": "light.toggle", "data": { "entity_id": "light.porch" } }
+      ] },
+    { "id": "person", "name": "Person at the front door", "sub": "Doorbell camera", "style": "camera",
+      "when": { "entity": "binary_sensor.front_door_person", "to": "on" },
+      "camera": "camera.front_door", "title": "Person at the front door", "cooldown": 120,
+      "actions": [{ "label": "View", "open_camera": true }] },
+    { "id": "car", "name": "New car on the driveway", "sub": "Driveway camera", "style": "camera",
+      "type": "new_car", "entity": "sensor.driveway_cars", "attribute": "others", "ignore": [],
+      "camera": "camera.driveway", "title": "New car on the driveway", "cooldown": 60,
+      "actions": [{ "label": "View", "open_camera": true }] },
+    { "id": "download", "name": "Download finished", "sub": "Download queue got shorter", "style": "text",
+      "type": "decrease", "entity": "sensor.downloader_queue_count", "title": "Download finished", "cooldown": 20 }
+  ]
+}

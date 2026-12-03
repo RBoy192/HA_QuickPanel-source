@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: http: https:; script-src 'self'">
+<title>HA Quick Panel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap" id="app">
+  <header>
+    <span class="t" id="title">Home</span>
+    <span class="hdr">
+      <span class="wx" id="wx" hidden></span>
+      <button class="net" id="netBtn" hidden><i></i><span>Network</span></button>
+    </span>
+    <button class="ic" id="setBtn" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></button>
+    <button class="ic" id="hideBtn" title="Hide (Esc)" aria-label="Hide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </header>
+
+  <!-- the panel -->
+  <main id="main">
+    <div class="netbox" id="netBox" hidden></div>
+    <div class="strip" id="strip"></div>
+    <div class="search" id="searchWrap">
+      <label class="sbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input id="q" placeholder="Search any device, scene or script…" autocomplete="off" spellcheck="false" aria-label="Search devices"><kbd>Ctrl+K</kbd></label>
+      <div class="results" id="results" hidden></div>
+    </div>
+    <section class="cams" id="cams" hidden></section>
+    <div class="grid" id="grid"></div>
+    <section class="cal" id="cal" hidden></section>
+  </main>
+
+  <!-- settings -->
+  <section class="view" id="settings" hidden></section>
+
+  <!-- add / edit event -->
+  <section class="view" id="editor" hidden></section>
+
+  <footer id="foot"><span class="msg" id="msg">Starting…</span><kbd id="keyHint"></kbd></footer>
+
+  <div class="scrim" id="scrim" hidden></div>
+  <div class="sheet" id="sheet" hidden></div>
+  <div class="tip" id="tip" hidden></div>
+  <div class="zoomtip" id="zoomTip" hidden></div>
+</div>
+
+<div id="rz"><i class="rz n" data-d="n"></i><i class="rz s" data-d="s"></i><i class="rz e" data-d="e"></i><i class="rz w" data-d="w"></i><i class="rz ne" data-d="ne"></i><i class="rz nw" data-d="nw"></i><i class="rz se" data-d="se"></i><i class="rz sw" data-d="sw"></i></div>
+
+<script src="icons.js"></script>
+<script src="core.js"></script>
+<script src="header.js"></script>
+<script src="search.js"></script>
+<script src="cameras.js"></script>
+<script src="buttons.js"></script>
+<script src="calendar.js"></script>
+<script src="settings.js"></script>
+<script src="start.js"></script>
+</body>
+</html>

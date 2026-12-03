@@ -1,0 +1,16 @@
+{
+  "name": "ha-quick-panel",
+  "productName": "HA Quick Panel",
+  "version": "1.1.0",
+  "description": "A floating, always-on-top panel of Home Assistant buttons for Windows, shown and hidden with a hotkey.",
+  "main": "src/main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "build": "node build/package-win.js"
+  },
+  "devDependencies": {
+    "@electron/packager": "20.3.1",
+    "electron": "45.6.1"
+  }
+}

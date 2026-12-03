@@ -1,0 +1,21 @@
+# Push a tag like v1.2.0 and GitHub builds the Windows zip and attaches it to a release.
+# The panel's self-updater looks for the asset ending in win-x64.zip on the latest release.
+name: release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npm run build
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/HA-Quick-Panel-win-x64.zip
+          generate_release_notes: true
