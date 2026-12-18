@@ -251,8 +251,16 @@ async function showToast(t) {
   await ensureToastWindow();
   if (t.camera) t.image = await cameraUrl(t.camera, false);
   toastWin.webContents.send('add', t);
+  lastToastAt = Date.now();
   if (!toastWin.isVisible()) toastWin.showInactive();
 }
+// Backstop: a toast lasts at most a few minutes, so a pop-up window still showing 10 minutes after
+// the last alert is stuck. Throw it away; the next alert makes a fresh one.
+let lastToastAt = 0;
+setInterval(() => {
+  if (!toastWin || toastWin.isDestroyed() || !toastWin.isVisible()) return;
+  if (Date.now() - lastToastAt > 10 * 60 * 1000) { toastWin.destroy(); toastWin = null; toastReady = null; }
+}, 60 * 1000);
 ipcMain.on('toast-size', (e, h) => {
   if (!toastWin || toastWin.isDestroyed()) return;
   if (h <= 0) { toastWin.hide(); return; }

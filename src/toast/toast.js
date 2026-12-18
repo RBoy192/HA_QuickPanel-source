@@ -33,10 +33,21 @@
       window.toast.action({ ...a, camera: a.camera || t.camera }).catch(() => {});
       close(el);
     });
-    let left = (t.duration || 12) * 1000, timer = null, started = 0;
+    const total = (t.duration || 12) * 1000;
+    let left = total, timer = null, started = 0;
     const bar = el.querySelector('.bar');
-    const run = () => { started = Date.now(); bar.style.transition = `width ${left}ms linear`; bar.style.width = '0%'; timer = setTimeout(() => close(el), left); };
-    el.addEventListener('mouseenter', () => { clearTimeout(timer); left -= Date.now() - started; bar.style.transition = 'none'; bar.style.width = (left / ((t.duration || 12) * 1000) * 100) + '%'; });
+    const run = () => { started = Date.now(); bar.style.transition = `width ${left}ms linear`; bar.style.width = '0%'; clearTimeout(timer); timer = setTimeout(() => close(el), Math.max(0, left)); };
+    el.addEventListener('mouseenter', () => {
+      clearTimeout(timer);
+      if (started) left -= Date.now() - started;
+      started = 0;
+      bar.style.transition = 'none'; bar.style.width = Math.max(0, left / total * 100) + '%';
+    });
+    // Hard limit. Hovering pauses the countdown, but a missed mouseleave (the window moves or
+    // resizes under a still cursor) or a paused animation frame (screen off or covered) used to
+    // leave a toast, and its live camera stream, open for days. Whatever happens, close it.
+    // A plain timer (not requestAnimationFrame) so it still fires while the window is hidden.
+    setTimeout(() => close(el), Math.max(total * 3, 60000));
     el.addEventListener('mouseleave', run);
     bar.style.width = '100%';
     stack.appendChild(el);
